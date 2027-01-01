@@ -1,0 +1,10 @@
+/nim-commander
+/nim_commander
+/nimcache/
+/build/
+/workspace/
+/tasks.json
+.env
+*.key
+*.pem
+__pycache__/

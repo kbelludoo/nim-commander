@@ -1,0 +1,23 @@
+test_create (__main__.TestProtocol.test_create) ... ok
+test_environment (__main__.TestProtocol.test_environment) ... ok
+test_frame_limit (__main__.TestProtocol.test_frame_limit) ... ok
+test_health (__main__.TestProtocol.test_health) ... ok
+test_list_repeated (__main__.TestProtocol.test_list_repeated) ... ok
+test_output_limit (__main__.TestProtocol.test_output_limit) ... ok
+test_path_rejection (__main__.TestProtocol.test_path_rejection) ... ok
+test_protocol_errors (__main__.TestProtocol.test_protocol_errors) ... ok
+test_read (__main__.TestProtocol.test_read) ... ok
+test_readonly (__main__.TestProtocol.test_readonly) ... ok
+test_replace (__main__.TestProtocol.test_replace) ... ok
+test_task_allowlist (__main__.TestProtocol.test_task_allowlist) ... ok
+test_task_config_outside_root (__main__.TestProtocol.test_task_config_outside_root) ... ok
+test_timeout (__main__.TestProtocol.test_timeout) ... ok
+test_uninitialized (__main__.TestProtocol.test_uninitialized) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.318s
+
+OK
+MCP SDK 1.29.0 protocol 2025-11-25 tools 7 integration PASS
+RSS KiB after initialize (5 processes): [980, 980, 980, 980, 980] median 980
+binary bytes 325304

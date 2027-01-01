@@ -1,0 +1,7 @@
+{
+  "host_uptime": {
+    "program": "/usr/bin/uptime",
+    "args": [],
+    "timeout_ms": 3000
+  }
+}
