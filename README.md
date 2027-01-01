@@ -44,6 +44,18 @@ python3 tests/test_protocol.py
 python3 tests/test_mcp_sdk.py
 ```
 
+Os testes aceitam `nim-commander` (build acima) ou `nim_commander` (nome
+padrão do Nimble). Se os dois existirem, o primeiro tem prioridade. Para
+testar outro binário, selecione-o explicitamente, por exemplo:
+
+```sh
+NIM_COMMANDER_BIN=./nim_commander python3 tests/test_protocol.py
+```
+
+A versão esperada do compilador é 2.4.4. Para uma versão diferente suportada
+pelo manifesto, defina `NIM_COMMANDER_EXPECTED_NIM` com a versão usada no build.
+Os dois testes verificam a versão reportada pelo executável, não apenas o PATH.
+
 O binário disponibilizado foi compilado e testado em Linux x86_64.
 O processo não foi instalado na VPS Oracle. A implementação usa descritores
 Linux e `openat`; Windows exige backend específico e testes de reparse points.
