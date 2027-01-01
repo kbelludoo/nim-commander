@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Independent end-to-end test: actual Nim server over MCP stdio."""
 import json, os, pathlib, subprocess, tempfile, unittest
-BIN = pathlib.Path(__file__).resolve().parents[1] / "nim-commander"
+from test_support import BIN, EXPECTED_NIM
 class Session:
     def __init__(self, root, writable=False, tasks=None):
         args=[str(BIN),f"--root={root}"]
@@ -58,7 +58,7 @@ class TestProtocol(unittest.TestCase):
         self.s.close();self.temp.cleanup()
     def test_health(self):
         v=self.s.success("host_stats")
-        self.assertEqual(v["nim"],"2.4.4")
+        self.assertEqual(v["nim"], EXPECTED_NIM)
         self.assertGreater(v["memory_kib"]["MemTotal"],0)
     def test_list_repeated(self):
         a=self.s.success("list_directory",path=".")["entries"]

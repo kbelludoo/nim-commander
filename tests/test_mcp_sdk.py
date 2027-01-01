@@ -2,7 +2,7 @@
 import asyncio, json, pathlib, tempfile, importlib.metadata
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
-BIN = pathlib.Path(__file__).resolve().parents[1] / "nim-commander"
+from test_support import BIN, EXPECTED_NIM
 async def main():
     with tempfile.TemporaryDirectory(prefix="nimcmd-sdk-") as tmp:
         root=pathlib.Path(tmp)/"workspace";root.mkdir()
@@ -19,7 +19,9 @@ async def main():
                     v=await client.call_tool(name,args)
                     assert not v.isError,v
                     return json.loads(v.content[0].text)
-                assert (await tool("host_stats"))["memory_kib"]["MemTotal"]>0
+                stats = await tool("host_stats")
+                assert stats["memory_kib"]["MemTotal"] > 0
+                assert stats["nim"] == EXPECTED_NIM, stats["nim"]
                 assert (await tool("create_file",path="example.txt",content="MCP real"))["created"]
                 assert (await tool("read_file",path="example.txt"))["text"]=="MCP real"
                 assert (await tool("replace_file",path="example.txt",expected="MCP real",replacement="Nim MCP"))["replaced"]
